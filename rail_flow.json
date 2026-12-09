@@ -1,0 +1,7 @@
+{
+    "//": "Houdini package. Copy to $HOUDINI_USER_PREF_DIR/packages/ and set RAIL_FLOW to the folder holding otls/ and assets/ (Install_Rail_Flow.bat does this for you). MEGASCANS_LIBRARY: optional, the folder holding the Megascans textures the shaders read.",
+    "env": [
+        { "RAIL_FLOW": "C:/path/to/Rail_Flow" }
+    ],
+    "path": "$RAIL_FLOW"
+}
