@@ -82,12 +82,16 @@ Rocks (mid and small), bolts, twigs, grass (main and side), dead leaves, decal l
 
 ## Quick start
 
-1. **Install** (tested with Houdini 20.5): double-click `Install_Rail_Flow.bat` and restart Houdini. It writes a Houdini package that points at this folder for every Houdini version it finds. By hand: copy `rail_flow.json` to `$HOUDINI_USER_PREF_DIR/packages/` and set `RAIL_FLOW` to this folder. (`Install_Rail_Flow.bat -Check` / `-Uninstall` / `-Versions 20.5` work too.)
+1. **Install** (tested with Houdini 20.5): download `Rail_Flow-v<version>.zip` from the [latest release](https://github.com/abdulkarimnoah01/Rail_Flow/releases/latest), unzip it where you want to keep it, double-click `Install_Rail_Flow.bat` and restart Houdini. It writes a Houdini package that points at that folder for every Houdini version it finds. By hand: copy `rail_flow.json` to `$HOUDINI_USER_PREF_DIR/packages/` and set `RAIL_FLOW` to this folder. (`Install_Rail_Flow.bat -Check` / `-Uninstall` / `-Versions 20.5` work too.)
 2. In Solaris (`/stage`), press **Tab** and create **Rail Flow**. With *Spine* on *Curve File* it builds the bundled demo spine at once.
 3. Change *Spine* to your own curve, set *Track Length*, and open the *Track*, *Tracks*, *Ground* and *Dressing* tabs.
 4. Connect it to your camera, lights and a render node as usual.
 
 > **Textures.** The materials read Megascans textures that are **not included** (they are not redistributable). Set the environment variable `MEGASCANS_LIBRARY` to your own Megascans library folder to have the shaders find them, or re-point the texture paths in the material network. Without textures the geometry, scatter and spacing all work; only the shading is plain.
+
+## Updating
+
+Close Houdini and double-click **`Update_Rail_Flow.bat`** in the install folder. It asks GitHub for the latest release, and if it is newer than the `VERSION` file it downloads it and copies it over the folder. Nothing is deleted, so the older HDA versions your shots use stay next to the new ones. `Update_Rail_Flow.bat -Check` only reports the installed and latest versions. (A folder cloned with git is updated with `git pull`.) Restart Houdini afterwards.
 
 ## Rail Flow family
 
@@ -131,6 +135,8 @@ A Karma holdout setup: the railway is a **matte shadow catcher**, so objects and
 ## Repository layout
 
 ```
+VERSION    the installed release
+Install_Rail_Flow.bat / Update_Rail_Flow.bat   installer and updater
 otls/      the digital assets (latest version of each)
 assets/    baked models and the demo spine
            geo/, v01/   sleepers, fasteners, rail profile, rocks, grass, twigs, leaves, bolts, rubble
